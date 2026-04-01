@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход в аккаунт @satoms.team</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f7fa;
+      color: #1a1a2e;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    header h1 {
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    header p {
+      margin-top: 10px;
+      opacity: 0.7;
+      font-size: 15px;
+    }
+
+    /* --- Tabs --- */
+    .tabs-wrapper {
+      max-width: 720px;
+      margin: 32px auto 0;
+      padding: 0 20px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: white;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    .tab-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: #888;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .tab-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .tab-btn.active {
+      background: #1a1a2e;
+      color: white;
+    }
+
+    .tab-btn:not(.active):hover {
+      background: #f0f4ff;
+      color: #1a1a2e;
+    }
+
+    /* --- Main --- */
+    main {
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 0 20px 60px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step {
+      background: white;
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: box-shadow 0.2s;
+    }
+
+    .step:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      background: #1a1a2e;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .step-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-body h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .step-body p {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .step-body a {
+      color: #e63946;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .step-body a:hover {
+      text-decoration: underline;
+    }
+
+    .step-body a.btn {
+      color: white;
+      text-decoration: none;
+      width: 100%;
+    }
+
+    .step-body a.btn:hover {
+      background: #c1121f;
+      text-decoration: none;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-row a.btn {
+      flex: 1;
+    }
+
+    code {
+      background: #f0f4ff;
+      border: 1px solid #d0daf0;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      color: #1a1a2e;
+    }
+
+    .credential-block {
+      background: #f8faff;
+      border: 1px solid #dde3f5;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-top: 10px;
+    }
+
+    .credential-block .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 0;
+      font-size: 14px;
+    }
+
+    .credential-block .row:not(:last-child) {
+      border-bottom: 1px solid #e8ecf5;
+    }
+
+    .credential-block .label {
+      color: #888;
+      min-width: 70px;
+      font-size: 13px;
+    }
+
+    .credential-block code {
+      background: white;
+    }
+
+    .tip {
+      background: #fff8e1;
+      border-left: 4px solid #ffc107;
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .cta {
+      text-align: center;
+      margin-top: 36px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #e63946;
+      color: white;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: #c1121f;
+      transform: translateY(-1px);
+    }
+
+    .btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    @media (max-width: 480px) {
+      .tab-btn span { display: none; }
+      .tab-btn { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">САТОМС</div>
+  <h1>Инструкция по входу в аккаунт<br>@satoms.team</h1>
+  <p>Следуйте шагам ниже для успешного входа</p>
+</header>
+
+<div class="tabs-wrapper">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('browser', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="3" width="20" height="14" rx="2"/>
+        <path d="M8 21h8M12 17v4"/>
+        <path d="M2 7h20"/>
+      </svg>
+      <span>В браузере</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('desktop', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="3" width="20" height="14" rx="2"/>
+        <path d="M8 21h8M12 17v4"/>
+      </svg>
+      <span>На компьютере</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('mobile', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="2" width="14" height="20" rx="2"/>
+        <path d="M12 18h.01"/>
+      </svg>
+      <span>На телефоне</span>
+    </button>
+  </div>
+</div>
+
+<main>
+
+  <!-- === БРАУЗЕР === -->
+  <div id="tab-browser" class="tab-panel active">
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Зайдите в Яндекс.Мессенджер</h3>
+          <p>Откройте браузер и перейдите на <a href="https://messenger.360.yandex.ru/" target="_blank">messenger.360.yandex.ru</a></p>
+          <div class="btn-row">
+            <a class="btn" href="https://messenger.360.yandex.ru/" target="_blank">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+              Открыть Яндекс.Мессенджер
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Нажмите кнопку «Войти в аккаунт»</h3>
+          <p>В правом верхнем углу нажмите кнопку <strong>«Войти в аккаунт»</strong>.<br>
+          Если вы уже вошли под другим аккаунтом — нажмите на <strong>изображение вашего аватара</strong>.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Страница входа Яндекс ID</h3>
+          <p>Вы будете перенаправлены на страницу входа <strong>Яндекс ID</strong>.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Выберите «Войти по логину»</h3>
+          <p>В нижней части появившейся панели нажмите <strong>«Ещё»</strong> и выберите опцию <strong>«Войти по логину»</strong>.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h3>Введите логин в формате фамилия.И</h3>
+          <p>Введите логин от вашего рабочего компьютера в формате: <code>фамилия.И</code> (латиницей).</p>
+          <div class="tip">Пример: <code>sidorov.i</code></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <h3>Страница САТОМС Ключ</h3>
+          <p>После ввода логина откроется страница входа в систему <strong>САТОМС Ключ</strong> для аккаунта <code>@satoms.team</code>.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-body">
+          <h3>Введите учётные данные @satoms.team</h3>
+          <div class="credential-block">
+            <div class="row">
+              <span class="label">Логин</span>
+              <code>sidorov.i@satoms.team</code>
+            </div>
+            <div class="row">
+              <span class="label">Пароль</span>
+              <span>Пароль от вашего рабочего компьютера</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- === КОМПЬЮТЕР === -->
+  <div id="tab-desktop" class="tab-panel">
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Скачайте приложение Яндекс.Мессенджер</h3>
+          <p>Если приложение ещё не установлено, скачайте и установите его на компьютер.</p>
+          <div class="btn-row">
+            <a class="btn" href="https://download.messenger.yandex.ru/desktop/latest?platform=win" target="_blank">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Скачать для Windows
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Запустите приложение</h3>
+          <p>Откройте <strong>Яндекс.Мессенджер</strong> на вашем компьютере.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Нажмите «Войти в аккаунт»</h3>
+          <p>На стартовом экране нажмите кнопку <strong>«Войти в аккаунт»</strong>.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Выберите «Войти по логину»</h3>
+          <p>В появившейся форме входа нажмите <strong>«Ещё»</strong> и выберите <strong>«Войти по логину»</strong>.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h3>Введите логин в формате фамилия.И</h3>
+          <p>Введите логин от вашего рабочего компьютера в формате: <code>фамилия.И</code> (латиницей).</p>
+          <div class="tip">Пример: <code>sidorov.i</code></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <h3>Страница САТОМС Ключ</h3>
+          <p>Откроется страница входа в систему <strong>САТОМС Ключ</strong> для аккаунта <code>@satoms.team</code>.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-body">
+          <h3>Введите учётные данные @satoms.team</h3>
+          <div class="credential-block">
+            <div class="row">
+              <span class="label">Логин</span>
+              <code>sidorov.i@satoms.team</code>
+            </div>
+            <div class="row">
+              <span class="label">Пароль</span>
+              <span>Пароль от вашего рабочего компьютера</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- === ТЕЛЕФОН === -->
+  <div id="tab-mobile" class="tab-panel">
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Установите приложение</h3>
+          <p>Скачайте <strong>Яндекс.Мессенджер</strong> из App Store (iOS) или Google Play (Android).</p>
+          <div class="btn-row">
+            <a class="btn" href="https://apps.apple.com/ru/app/%D1%8F%D0%BD%D0%B4%D0%B5%D0%BA%D1%81-%D0%BC%D0%B5%D1%81%D1%81%D0%B5%D0%BD%D0%B4%D0%B6%D0%B5%D1%80/id1124487701" target="_blank">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              App Store (iOS)
+            </a>
+            <a class="btn" href="https://www.rustore.ru/catalog/app/com.yandex.yamb" target="_blank">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              RuStore (Android)
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Откройте приложение</h3>
+          <p>Запустите <strong>Яндекс.Мессенджер</strong> на вашем телефоне.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Нажмите «Войти в аккаунт»</h3>
+          <p>На стартовом экране нажмите кнопку <strong>«Войти в аккаунт»</strong>.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Выберите «Войти по логину»</h3>
+          <p>В нижней части экрана нажмите <strong>«Ещё»</strong> и выберите <strong>«Войти по логину»</strong>.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h3>Введите логин в формате фамилия.И</h3>
+          <p>Введите логин от вашего рабочего компьютера в формате: <code>фамилия.И</code> (латиницей).</p>
+          <div class="tip">Пример: <code>sidorov.i</code></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <h3>Страница САТОМС Ключ</h3>
+          <p>Откроется страница входа в систему <strong>САТОМС Ключ</strong> для аккаунта <code>@satoms.team</code>.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-body">
+          <h3>Введите учётные данные @satoms.team</h3>
+          <div class="credential-block">
+            <div class="row">
+              <span class="label">Логин</span>
+              <code>sidorov.i@satoms.team</code>
+            </div>
+            <div class="row">
+              <span class="label">Пароль</span>
+              <span>Пароль от вашего рабочего компьютера</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  &copy; САТОМС &mdash; Инструкция по входу в корпоративный аккаунт
+</footer>
+
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
